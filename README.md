@@ -7,6 +7,10 @@ This repository contains Python code to automatically [add free licenses][steamd
 
 ![Illustration cover][img-cover]
 
+## Recommended alternative
+
+Instead of running a separate script, consider the ASF plugin [**`FreePackages`**][asf-free-citrinate] developped by **Citrinate**, which claims free packages directly from within ASF.
+
 ## Requirements
 
 - Install the latest version of [Python 3.X][python-download-url].
@@ -122,8 +126,19 @@ steamctl apps list > data/steamctl_output.txt
 
 ## Usage
 
+By default, the script targets the `wokuma` Steam ID. Set the `STEAM_ID` environment variable to use another account:
+
 ```bash
-python add_free_licenses.py
+STEAM_ID=your_steam_id python add_free_licenses.py
+```
+
+## Development
+
+Install the development dependencies and run the test suite:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/ -v
 ```
 
 ## References

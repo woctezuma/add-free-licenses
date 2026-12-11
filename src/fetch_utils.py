@@ -1,3 +1,4 @@
+import logging
 import re
 
 import requests
@@ -5,6 +6,8 @@ import requests
 from src.cache_utils import STEAMCTL_OUTPUT_FNAME
 from src.cookie_utils import warn_if_missing_fields
 from src.utils import to_int
+
+logger = logging.getLogger(__name__)
 
 GITHUB_URL = "https://raw.githubusercontent.com/Luois45/claim-free-steam-packages"
 BRANCH_PATH = "/auto-update/package_list.txt"
@@ -36,8 +39,7 @@ def fetch_activated_licenses_via_game_library(steam_id):
     else:
         app_ids = []
 
-    warning = "[WARN] fetched licenses are not exhaustive, e.g. demos are missing!"
-    print(warning)
+    logger.warning("fetched licenses are not exhaustive, e.g. demos are missing!")
 
     return to_int(app_ids)
 
