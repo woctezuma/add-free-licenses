@@ -2,6 +2,7 @@ from src.json_utils import safe_load_json, safe_save_json
 
 DATA_FOLDER = "data/"
 FREE_LICENSE_FNAME = f"{DATA_FOLDER}free_licenses.json"
+FREE_LICENSES_TIMESTAMP_FNAME = f"{DATA_FOLDER}free_licenses_updated.json"
 ACTIVATED_LICENSE_FNAME = f"{DATA_FOLDER}activated_licenses.json"
 TIMESTAMP_FNAME = f"{DATA_FOLDER}last_updated.json"
 COOKIE_FNAME = f"{DATA_FOLDER}cookies.json"
