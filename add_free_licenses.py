@@ -1,14 +1,21 @@
+import logging
+import os
+
 from src.batch_utils import batch_process
 from src.cache_utils import save_activated_licenses
 from src.cookie_utils import load_cookies
 from src.get_utils import get_free_ids, get_owned_ids
 from src.time_utils import get_wait_time, is_rate_limited
 
-STEAM_ID = "wokuma"
+logger = logging.getLogger(__name__)
+
+STEAM_ID = os.environ.get("STEAM_ID", "wokuma")
 
 
 def main():
-    free_ids = get_free_ids(force_update=True)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
+    free_ids = get_free_ids()
 
     owned_ids = get_owned_ids(
         steam_id=STEAM_ID,
@@ -17,13 +24,13 @@ def main():
     )
 
     new_free_ids = set(free_ids).difference(owned_ids)
-    print(f"There are {len(new_free_ids)} license IDs to add to your account.")
+    logger.info("There are %d license IDs to add to your account.", len(new_free_ids))
 
     if is_rate_limited():
-        print(f"You are rate-limited. Wait for {get_wait_time()} seconds.")
+        logger.warning("You are rate-limited. Wait for %d seconds.", get_wait_time())
     else:
         newly_activated_ids = batch_process(new_free_ids)
-        print(f"Activated ids: {newly_activated_ids}")
+        logger.info("Activated ids: %s", newly_activated_ids)
         if len(newly_activated_ids) > 0:
             save_activated_licenses(owned_ids + newly_activated_ids)
 

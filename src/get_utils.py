@@ -11,14 +11,16 @@ from src.fetch_utils import (
     fetch_free_licenses,
     load_activated_licenses_via_steamctl,
 )
+from src.time_utils import is_free_licenses_cache_stale, save_free_licenses_timestamp
 
 
 def get_free_ids(force_update=False):
     free_ids = load_free_licenses()
-    if len(free_ids) == 0 or force_update:
+    if len(free_ids) == 0 or force_update or is_free_licenses_cache_stale():
         free_ids = fetch_free_licenses()
         if len(free_ids) > 0:
             save_free_licenses(free_ids)
+            save_free_licenses_timestamp()
     return free_ids
 
 
