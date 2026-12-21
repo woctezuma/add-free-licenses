@@ -132,6 +132,12 @@ By default, the script targets the `wokuma` Steam ID. Set the `STEAM_ID` environ
 STEAM_ID=your_steam_id python add_free_licenses.py
 ```
 
+To list the licenses that would be added without claiming them, use the dry-run mode:
+
+```bash
+python add_free_licenses.py --dry-run
+```
+
 ## Development
 
 Install the development dependencies and run the test suite:
